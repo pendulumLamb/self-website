@@ -53,13 +53,13 @@ export function getWorkCountLabel(isEnglish: boolean, count: number) {
 export function getAboutIntroParagraphs(isEnglish: boolean) {
   return isEnglish
     ? [
-        'I graduated from Anhui Polytechnic University in 2023 with a degree in Internet of Things Engineering and additional coursework in visual communication design. While at university, I joined the IoT Association and took part in several student competitions.',
-        'I began taking on freelance projects in college. After graduation, I worked in automotive testing, IoT, and full-stack software development, while also providing e-commerce teams with outsourced visual design and AI system support.',
+        'I graduated from Anhui Polytechnic University in 2023 with a degree in Internet of Things Engineering. While at university, I joined the IoT Association and took part in several student competitions.',
+        'I began taking on freelance projects in college. After graduation, I worked in automotive testing, IoT, and full-stack software development.',
         'I focus on product design and practical implementation, favoring experiences that feel minimal, restrained, and warm. I continue to explore new technologies with curiosity and enthusiasm for development.'
       ]
     : [
-        '2023年毕业于安徽工程大学物联网工程专业，辅修视觉传达设计课程。在校加入物联网协会，并参与多项大学生竞赛。',
-        '大学期间开始承接外包项目，毕业后从事车载测试、物联网与软件全栈开发，也为电商团队提供外包视觉设计和 AI 系统支持。',
+        '2023年毕业于安徽工程大学，学习物联网工程专业。在校加入物联网协会，并参与多项大学生竞赛。',
+        '大学期间开始承接外包项目，毕业后从事车载测试、物联网与软件全栈开发。',
         '关注产品设计与技术落地，偏爱极简、克制、温暖的设计体验。持续探索新技术，保持好奇心与开发热情。'
       ]
 }
@@ -102,10 +102,6 @@ export function getTechGroups(isEnglish: boolean): TechGroup[] {
       label: 'React',
       icon: 'simple-icons:react',
       color: '#61DAFB'
-    }, {
-      label: 'Next.Js',
-      icon: 'simple-icons:nextdotjs',
-      color: '#000000'
     }]
   }, {
     title: isEnglish ? 'Cross-platform' : '跨端框架',
@@ -124,10 +120,6 @@ export function getTechGroups(isEnglish: boolean): TechGroup[] {
       icon: 'simple-icons:fastapi',
       color: '#009688'
     }, {
-      label: 'Nest.Js',
-      icon: 'simple-icons:nestjs',
-      color: '#E0234E'
-    }, {
       label: 'Spring Boot',
       icon: 'simple-icons:springboot',
       color: '#6DB33F'
@@ -143,17 +135,13 @@ export function getTechGroups(isEnglish: boolean): TechGroup[] {
       icon: 'simple-icons:mysql',
       color: '#4479A1'
     }, {
-      label: 'PostgreSQL',
-      icon: 'simple-icons:postgresql',
-      color: '#4169E1'
+      label: 'MongoDB',
+      icon: 'simple-icons:mongodb',
+      color: '#47A248'
     }, {
       label: 'Redis',
       icon: 'simple-icons:redis',
       color: '#FF4438'
-    }, {
-      label: 'Supabase',
-      icon: 'simple-icons:supabase',
-      color: '#3FCF8E'
     }, {
       label: 'Vercel',
       icon: 'simple-icons:vercel',
@@ -174,10 +162,6 @@ export function getTechGroups(isEnglish: boolean): TechGroup[] {
       label: 'Docker',
       icon: 'simple-icons:docker',
       color: '#2496ED'
-    }, {
-      label: 'K8s',
-      icon: 'simple-icons:kubernetes',
-      color: '#326CE5'
     }, {
       label: 'Nginx',
       icon: 'simple-icons:nginx',
@@ -202,17 +186,6 @@ export function getTechGroups(isEnglish: boolean): TechGroup[] {
       icon: 'simple-icons:stmicroelectronics',
       color: '#03234B'
     }, {
-      label: 'MQTT',
-      icon: 'simple-icons:mqtt',
-      color: '#660066'
-    }, {
-      label: 'WIFI/BT/ZIGBEE',
-      icon: 'lucide:radio-tower',
-      color: '#111111'
-    }, {
-      label: 'NB-IoT',
-      logo: '/tech-logos/nbiot.png'
-    }, {
       label: isEnglish ? 'Alibaba Cloud IoT' : '阿里云IoT',
       icon: 'simple-icons:alibabacloud',
       color: '#FF6A00'
@@ -220,13 +193,7 @@ export function getTechGroups(isEnglish: boolean): TechGroup[] {
   }, {
     title: 'AI Agent',
     items: [{
-      label: 'coze',
-      logo: '/tech-logos/coze.png'
-    }, {
-      label: 'dify',
-      logo: '/tech-logos/dify.svg'
-    }, {
-      label: 'LangGragh',
+      label: 'LangGraph',
       logo: '/tech-logos/langgraph.png'
     }, {
       label: 'Codex',
@@ -237,9 +204,6 @@ export function getTechGroups(isEnglish: boolean): TechGroup[] {
     }, {
       label: 'Open Code',
       logo: '/tech-logos/opencode.png'
-    }, {
-      label: 'OpenClaw',
-      logo: '/tech-logos/openclaw-color.png'
     }]
   }, {
     title: isEnglish ? 'Design' : '设计',
@@ -247,8 +211,9 @@ export function getTechGroups(isEnglish: boolean): TechGroup[] {
       label: 'MasterGo',
       logo: '/tech-logos/mastergo.ico'
     }, {
-      label: 'Lovart',
-      logo: '/tech-logos/lovart.png'
+      label: 'Figma',
+      icon: 'simple-icons:figma',
+      color: '#F24E1E'
     }, {
       label: 'Tapnow',
       logo: '/tech-logos/tapnow.png'
@@ -259,38 +224,38 @@ export function getTechGroups(isEnglish: boolean): TechGroup[] {
 export function getWorkExperiences(isEnglish: boolean): WorkExperience[] {
   return isEnglish
     ? [{
-        period: '2025.1-2026.6',
-        company: 'Wuhu Xiangyi Software Co., Ltd.',
-        role: 'Full-stack Engineer',
-        tasks: ['Day-to-day full-stack development, including frontend design and engineering, backend development, distributed systems, microservice architecture, frontend-backend debugging, and online deployment and maintenance.', 'Handled UI/UX design and implementation for websites, mini programs, apps, and related software.', 'Occasionally contributed to hardware development.', 'Built many full-stack projects here and accumulated substantial hands-on delivery experience.']
-      }, {
-        period: '2023.2-2024.11',
-        company: 'Bitech Automotive Electronics (Wuhu) Co., Ltd.',
-        companyNote: 'Formerly Bosch Automotive Electronics (Wuhu) Co., Ltd. After Bosch divested, Bitech took over operations. The company mainly serves automakers including Chery, Changan, GAC, and Tesla, producing instrument clusters, screens, domain controllers, and related components.',
-        role: 'Test Engineer',
-        tasks: ['Worked with CAN networks and used CANoe and CANalyzer for bench and vehicle tests of instrument clusters.', 'Designed solutions using the CAPL language.', 'On-site at the service party\'s port for pre-export inspection and flashing.', 'Built a practical understanding of automotive consumer electronics.']
-      }, {
-        period: '2025.9-2026.6',
+        period: '2025.02-2026.11',
         company: 'Shanghai Yongxing Trading Co., Ltd.',
-        role: 'Visual Designer, Operations, AI Systems Developer',
-        tasks: ['Main job duties', 'Produced e-commerce images, videos, and other assets with AI creation tools.', 'Led internal AI system development, including department workflows, company AI agents, RAG knowledge bases, and supporting tools to improve operations.']
+        role: 'Technical Engineer',
+        tasks: ['Managed daily operations and warehouse management for the e-commerce company, and handled technical development based on business needs.', 'Provided operational support for e-commerce activities, assisting with daily graphic design and AI video generation and editing, primarily using ComfyUI, Codex, and other agents to improve visual content production efficiency.', 'Participated in daily store operations across JD, Taobao, Tmall, and Douyin, ensuring stable multi-platform business operations.', 'Independently built management systems, AI agents, and automation tools to improve production efficiency and operational automation.', 'Maintained ERP software, developed interfaces for inventory statistics, data analysis, and financial integration; built a content management system for images, videos, and copy, deployed on the internal network for employee access.']
+      }, {
+        period: '2023.07-2025.02',
+        company: 'Xiangyi Software Technology Co., Ltd.',
+        role: 'Full-stack Engineer',
+        tasks: ['Designed software UI prototypes, produced design prototypes and supporting assets, and led the full lifecycle of development, testing, deployment, and launch.', 'Maintained and developed the company\'s core platform built with Spring Boot and Vue 3, covering user fund processing, multi-level agent permission management, and bank-enterprise direct connection.', 'Led the development of a Python-based data analysis module and expanded FastAPI backend functionality.', 'Delivered multiple outsourced projects across smart hardware, mini programs, apps, and websites.', 'Led the development team in project analysis, formulated development plans, and drove efficient execution.', 'Handled sales coordination for the company\'s hardware products.']
+      }, {
+        period: '2023.02-2023.07',
+        company: 'Bitech Automotive Electronics (Wuhu) Co., Ltd.',
+        companyNote: 'Formerly Bosch Automotive Electronics (Wuhu) Co., Ltd.',
+        role: 'Test Engineer',
+        tasks: ['Used CAN tools to perform diagnostic testing on automotive instrument clusters, ensuring product performance and reliability met standards.', 'Wrote detailed test cases covering various driving scenarios and fault conditions to improve test coverage and accuracy.', 'Wrote CAPL scripts to automate test processes and improve testing efficiency and coverage.', 'Stationed on-site at the port, supervising the operation and maintenance of test equipment to ensure a stable and secure test environment.', 'Performed in-vehicle network debugging, resolved network faults, and optimized data transmission performance to improve vehicle communication efficiency.']
       }]
     : [{
-        period: '2025.1-2026.6',
-        company: '芜湖享易软件有限公司',
-        role: '全栈工程师',
-        tasks: ['日常全栈开发，包括前端设计和工程化、后端开发、分布式系统、微服务架构、前后端调试、线上部署和维护', '负责网站、小程序、App 等软件的 UI/UX 设计与实际开发。', '偶尔参与硬件开发。', '在这里开发了很多全栈项目，积累了丰富的实战经验。']
-      }, {
-        period: '2023.2-2024.11',
-        company: '伯泰克（Bitech）汽车电子（芜湖）有限公司',
-        companyNote: '前博世（Bosch）汽车电子（芜湖）有限公司，博世撤资后由伯泰克接手运营，公司主要对接奇瑞、长安、广汽、特斯拉等车企，生产仪表、屏幕、域控制器等部件',
-        role: '测试工程师',
-        tasks: ['了解 CAN 网络，利用CANoe和CANalyzer进行汽车仪表的台架测试、实车测试。', '使用CAPL语言设计方案。', '服务方港口驻场，负责出口前检测与刷机。', '对汽车消费电子有一定理解']
-      }, {
-        period: '2025.9-2026.6',
+        period: '2025.02-2026.11',
         company: '上海邕兴贸易有限公司',
-        role: '美工、运营、AI系统开发',
-        tasks: ['主职之外的兼职', '使用AI创作工具为公司产出图片、视频等电商资源。', '主导公司AI系统开发，各部门AI使用，设计公司专用的AI Agent、Rag知识库、必要软件等，提高运转效率。']
+        role: '技术工程师',
+        tasks: ['负责电商公司日常运营和仓库管理，并根据业务需求进行技术开发。', '负责电商产业相关运维支持，协助完成日常美工出图及 AI 视频生成与剪辑，主要使用 ComfyUI、Codex 及其他 Agent 进行内容产出。', '参与京东、淘宝、天猫及抖音等平台的店铺日常运营，保障多平台业务稳定运行。', '独立搭建管理系统、AI Agent 和自动化工具，提升生产效率与运维自动化水平。', '维护 ERP 软件，开发进销存统计、数据分析和财务对接接口；搭建内容管理系统管理图片、视频、文案等资产，部署在内网供员工取用。']
+      }, {
+        period: '2023.07-2025.02',
+        company: '享易软件科技有限公司',
+        role: '全栈工程师',
+        tasks: ['负责软件 UI 原型设计，输出设计原型及配套素材，并主导开发、测试、部署及上线全流程。', '维护并开发公司基于 Spring Boot 与 Vue 3 构建的核心平台，涵盖用户资金处理、多级代理权限管理及银企直连功能。', '主导基于 Python 的数据分析模块及 FastAPI 后端功能扩展。', '承担多个外包项目开发工作，涵盖智能硬件、小程序、App 及网站等多类型产品。', '领导开发小组进行项目分析，制定开发计划并推动项目高效执行。', '负责公司硬件产品销售对接。']
+      }, {
+        period: '2023.02-2023.07',
+        company: '伯泰克汽车电子（芜湖）有限公司',
+        companyNote: '前博世汽车电子（芜湖）有限公司',
+        role: '测试工程师',
+        tasks: ['利用 CAN 工具进行汽车仪表主机的诊断测试，确保产品性能和可靠性符合标准。', '编写详细的测试用例，覆盖各种驾驶场景和故障条件，提高测试的全面性和准确性。', '编写 CAPL 脚本，实现自动化测试流程，提高测试效率和覆盖率。', '在港口现场驻场，监督测试设备的运行和维护，确保测试环境稳定安全。', '进行车载网络调试，解决网络故障，优化数据传输性能，提升车辆通信效率。']
       }]
 }
 
@@ -314,13 +279,14 @@ export function getProjects(isEnglish: boolean): Project[] {
         previewImages: ['/projects/hair-loss-login.jpg', '/projects/hair-loss-upload.jpg', '/projects/hair-loss-profile.jpg'],
         previewQr: '/projects/hair-loss-qr.jpg'
       }, {
-        title: 'Errands For You',
-        subtitle: 'Community errand service mini program',
-        description: 'A WeChat mini program that helps apartment and community residents with everyday errands such as taking out the trash, picking up packages and takeout, and dog walking, with other services quoted on request.',
-        note: 'Residents log in with one tap via WeChat, locate their community, schedule a service time, and add notes. After payment they can track progress in real time, and unaccepted orders are automatically refunded. The frontend is built with uni-app, the backend with Nest.Js, and the database is MySQL.',
-        tags: ['Uni-app', 'WeChat Mini Program', 'Nest.Js', 'MySQL', 'Full-stack'],
-        image: '/projects/errand-home.jpg',
-        previewImages: ['/projects/errand-home.jpg', '/projects/errand-order.jpg', '/projects/errand-orders.jpg']
+        title: 'Pikitoka AI Smart Toy',
+        subtitle: 'ESP32 cloud-device smart conversation toy',
+        description: 'An AI interactive toy featuring the penguin characters Piki and Toka, built around an ESP32 MCU. Users connect through the companion mini program for real-time conversation, forming a complete hardware-cloud-mini program interaction loop. The project consists of embedded software and a mini program, and I was responsible for the mini program frontend and backend.',
+        note: 'Independently delivered the mini program end to end: built the user-facing pages and multi-platform adaptation with uni-app, covering device connection and conversation flows; designed and implemented the business API layer with FastAPI, and integrated with the hardware side to ensure stable and responsive communication between the mini program and the ESP32 device.',
+        tags: ['Uni-app', 'WeChat Mini Program', 'FastAPI', 'ESP32', 'IoT', 'Full-stack'],
+        image: '/projects/piqi-tuka-login.jpg',
+        previewImages: ['/projects/piqi-tuka-login.jpg', '/projects/piqi-tuka-device.jpg', '/projects/piqi-tuka-chat.jpg'],
+        previewDisabledTip: 'Search on WeChat'
       }, {
         title: 'EasyIoT',
         subtitle: 'Intelligent IoT cloud platform',
@@ -331,14 +297,6 @@ export function getProjects(isEnglish: boolean): Project[] {
         image: '/projects/easyiot-preview.png',
         previewUrl: 'https://www.easyiothings.com/'
       }, {
-        title: 'Evidence Tracking Agent',
-        subtitle: 'Agent for building evidence chains',
-        description: 'An agent that builds a complete evidence chain from real-world materials such as chat screenshots, contract documents, handwritten notes, and videos, helping users preserve memories.',
-        note: 'Users upload the relevant files, and the built-in agent analyzes them to output an evidence timeline and an editable node-based evidence graph. The frontend is built with React.js and React Flow, agent orchestration uses the mature LangGraph framework, and the backend service is FastAPI.',
-        tags: ['React', 'LangGraph', 'PostgreSQL', 'pgvector', 'Agent', 'Alibaba Cloud OSS', 'Full-stack'],
-        image: '/projects/evidence-agent-preview-v2.png',
-        previewDisabledTip: 'Internally deployed.'
-      }, {
         title: 'Blockchain IoT Tea Traceability System',
         subtitle: 'Tea traceability system based on blockchain and IoT',
         description: 'A university entrepreneurship project that combines smart contracts on blockchain with IoT data, making the data tamper-resistant, stable, and secure while keeping the full tea production-to-sales chain transparent.',
@@ -348,23 +306,14 @@ export function getProjects(isEnglish: boolean): Project[] {
         previewUrl: 'https://b23.tv/yor2Hbh',
         previewDisabledTip: 'Watch the intro video.'
       }, {
-        title: 'Go Commerce Project',
+        title: 'Commerce Project',
         subtitle: 'Full-stack commerce system for a client',
-        description: 'A complete commerce project built for a client, covering Web, mini program, and admin management. Features included login, the full shopping flow, flash sales, coupons, and WeChat Pay. The project eventually stalled because of poor client-side operations.',
-        note: 'Built with Gin, Vue, Gorm, Element Plus, and Uni-app, with a focus on high concurrency, fast response, and simplified workflows.',
-        tags: ['Gin', 'Gorm', 'Vue', 'Element Plus', 'Uni-app', 'MySQL', 'Redis', 'Alibaba Cloud OSS', 'Full-stack'],
+        description: 'A complete commerce project built for a client, covering a web admin, mini program, and admin management. Features included login, the full shopping flow, coupons, and WeChat Pay. The project eventually stalled because of poor client-side operations.',
+        note: 'Built with FastAPI, Vue, Element Plus, and Uni-app, with a friendly interface and comprehensive features.',
+        tags: ['FastAPI', 'Vue', 'Element Plus', 'Uni-app', 'MySQL', 'Redis', 'Alibaba Cloud OSS', 'Full-stack'],
         image: '/projects/go-mall-web.png',
         previewImages: ['/projects/go-mall-web.png', '/projects/go-mall-mini.jpg'],
         previewDisabledTip: 'Client project. Not online anymore.'
-      }, {
-        title: 'Neptune',
-        subtitle: 'Agent black-box security monitoring platform',
-        logo: '/tech-logos/Neptune.png',
-        description: 'A locally-run agent monitoring tool that brings together agent aggregation, status monitoring, operation tracking, API traffic monitoring, token consumption and cost calculation, cache monitoring, security protection, risk alerts, and git commit gatekeeping, and can monitor multiple agents and tasks in parallel. It does only three things: trace, guard, and manage — not surface-level viewing and management, but deep, system- and gateway-level monitoring and protection.',
-        note: 'It adopts a multi-level decoupled architecture that is extensible and integrable, and ships with a desktop app, CLI, and local gateway. The desktop client is built with Wails, React powers the UI, and the Go backend handles local config reading, process scanning, session activity detection, and system integration. It supports Windows and macOS, and can monitor agents such as Codex, Claude Code, OpenClaw, and OpenCode.',
-        tags: ['Go', 'React', 'Wails', 'Agent', 'Windows', 'macOS', 'Open-source', 'CLI'],
-        image: '/projects/Neptune-console.png',
-        previewDisabledTip: 'Open-source release coming soon.'
       }]
     : [{
         title: 'Infinite-Canvas',
@@ -384,13 +333,14 @@ export function getProjects(isEnglish: boolean): Project[] {
         previewImages: ['/projects/hair-loss-login.jpg', '/projects/hair-loss-upload.jpg', '/projects/hair-loss-profile.jpg'],
         previewQr: '/projects/hair-loss-qr.jpg'
       }, {
-        title: '代你跑腿',
-        subtitle: '小区跑腿服务小程序',
-        description: '为小区/公寓住户提供跑腿帮忙服务的微信小程序，覆盖代扔垃圾、代取快递、代拿外卖、代遛狗等日常小事，其他服务先确认后报价。',
-        note: '住户微信一键登录即可下单，支持定位选择小区、预约服务时间、填写补充说明，付款后可实时查看进度，未接单原路退款。前端基于 uni-app，后端使用 Nest.Js，数据库为 MySQL。',
-        tags: ['Uni-app', '微信小程序', 'Nest.Js', 'MySQL', '全栈'],
-        image: '/projects/errand-home.jpg',
-        previewImages: ['/projects/errand-home.jpg', '/projects/errand-order.jpg', '/projects/errand-orders.jpg']
+        title: '皮奇图卡 AI 智能玩具',
+        subtitle: 'ESP32 端云协同智能对话玩具',
+        description: '以“皮奇”“图卡”两只企鹅为形象 IP 的 AI 智能交互玩具，内置 ESP32 主控 MCU，用户通过配套小程序即可与玩具建立连接、进行实时对话，形成“硬件—云端—小程序”三方协同的完整交互链路。项目由嵌入式软件与小程序两部分构成，我负责小程序端的前后端开发。',
+        note: '独立承担小程序端前后端全链路开发：基于 uni-app 完成用户端页面开发与多端适配，覆盖设备连接、对话交互等核心操作流程；基于 FastAPI 设计并实现业务接口层，承载用户操作相关业务逻辑，并完成与硬件端的接口对接，保障小程序与 ESP32 设备之间的通信稳定与响应及时。',
+        tags: ['Uni-app', '微信小程序', 'FastAPI', 'ESP32', 'IoT', '全栈'],
+        image: '/projects/piqi-tuka-login.jpg',
+        previewImages: ['/projects/piqi-tuka-login.jpg', '/projects/piqi-tuka-device.jpg', '/projects/piqi-tuka-chat.jpg'],
+        previewDisabledTip: '微信自行搜索'
       }, {
         title: '易联智能',
         subtitle: '智能化物联网云平台',
@@ -401,14 +351,6 @@ export function getProjects(isEnglish: boolean): Project[] {
         image: '/projects/easyiot-preview.png',
         previewUrl: 'https://www.easyiothings.com/'
       }, {
-        title: '证据追踪Agent',
-        subtitle: '完整证据链分析智能体',
-        description: '根据聊天截图、合同文档、手写纸条、视频等现实资料形成完整证据链的Agent，帮助用户做记忆留存。',
-        note: '用户上传相应文件，经过内置Agent的分析后，为用户输出证据时间线列表，和可编辑节点式证据图。项目前端基于React.Js和React-flow，agent编排采用较为成熟的langgraph框架，后段服务为Fastapi',
-        tags: ['React', 'LangGraph', 'PostgreSQL', 'pgvector', 'Agent', '阿里云OSS', '全栈'],
-        image: '/projects/evidence-agent-preview-v2.png',
-        previewDisabledTip: '内部部署。'
-      }, {
         title: '基于区块链和物联网系统的茶叶溯源系统',
         subtitle: '区块链 + 物联网茶叶溯源系统',
         description: '大学创业项目，将智能合约（区块链）和物联网数据结合，实现数据不可篡改、稳定安全，保障茶叶在生产到销售全链路数据透明。',
@@ -418,23 +360,14 @@ export function getProjects(isEnglish: boolean): Project[] {
         previewUrl: 'https://b23.tv/yor2Hbh',
         previewDisabledTip: '查看介绍视频'
       }, {
-        title: 'go商城项目',
+        title: '商城项目',
         subtitle: '为甲方打造的全套商城项目',
-        description: '为甲方打造的一款全套商城项目，包括web端、小程序端、后台管理端。功能包括：登录、购物全流程、秒杀、优惠券、支付（只做了微信支付）等商城基础功能。甲方运营不当最终烂尾。',
-        note: '项目基于Gin、Vue、Gorm、Element-plus、Uni-app等技术开发，具有高并发、快响应、极简化等特点。',
-        tags: ['Gin', 'Gorm', 'Vue', 'Element-plus', 'Uni-app', 'Mysql', 'Redis', '阿里云OSS', '全栈'],
+        description: '为甲方打造的一款全套商城项目，包括web管理端、小程序端、后台管理端。功能包括：登录、购物全流程、优惠券、支付（仅微信）等商城基础功能。甲方运营不当最终烂尾。',
+        note: '项目基于Fastapi、Vue、Element-plus、Uni-app等技术开发，具有界面友好、功能全面等特点。',
+        tags: ['Fastapi', 'Vue', 'Element-plus', 'Uni-app', 'Mysql', 'Redis', '阿里云OSS', '全栈'],
         image: '/projects/go-mall-web.png',
         previewImages: ['/projects/go-mall-web.png', '/projects/go-mall-mini.jpg'],
         previewDisabledTip: '甲方项目，当前已停止运营。'
-      }, {
-        title: 'Neptune',
-        subtitle: 'Agent黑盒安全监控平台',
-        logo: '/tech-logos/Neptune.png',
-        description: '本地运行的Agent监控工具，集Agent汇总、状态监控、操作追踪、api流量监控、token消耗和成本计算、缓存监控、安全防护、风险提醒、git提交把关等功能于一体，可以多agent多任务同步监控。只做三件事：trace、guard、manage，不是纸面上的查看和管理，而是深入系统和网关级的监控和防护。',
-        note: '采用多级解耦架构，可扩展可集成，配备桌面应用、cli、本地网关。桌面端通过 Wails 搭建，React 负责界面，Go 后端负责本地配置读取、进程扫描、会话活动判断和系统集成。支持Windows和macOS，可监控诸如codex、claudecode、openclaw、opencode等agent的情况。',
-        tags: ['Go', 'React', 'Wails', 'Agent', 'windows', 'macos', '开源', 'cli'],
-        image: '/projects/Neptune-console.png',
-        previewDisabledTip: '即将开源'
       }]
 }
 
@@ -443,7 +376,7 @@ export function getArtCollections(isEnglish: boolean): ArtCollection[] {
     ? [{
         slug: 'drawing',
         title: 'Personal Drawings',
-        cover: '/works/drawing/autumn.jpg',
+        cover: '/works/collections/drawing/09.jpg',
         summary: 'Hand-drawn characters, daily sketches, and drawing practice.',
         images: workImageList('drawing', ['01.jpg', '02.jpg', '03.jpg', '04.jpg', '05.png', '06.jpg', '07.jpg', '08.jpg', '09.jpg', '10.jpg'])
       }, {
@@ -476,7 +409,7 @@ export function getArtCollections(isEnglish: boolean): ArtCollection[] {
     : [{
         slug: 'drawing',
         title: '个人绘画',
-        cover: '/works/drawing/autumn.jpg',
+        cover: '/works/collections/drawing/09.jpg',
         summary: '手绘人物、日常小画和阶段性绘画练习。',
         images: workImageList('drawing', ['01.jpg', '02.jpg', '03.jpg', '04.jpg', '05.png', '06.jpg', '07.jpg', '08.jpg', '09.jpg', '10.jpg'])
       }, {

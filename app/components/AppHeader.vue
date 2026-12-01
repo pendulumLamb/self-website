@@ -14,6 +14,28 @@ const isHome = computed(() => {
 })
 let committedY = 0
 
+const activeSection = ref<string | null>(null)
+const sectionIds = ['about-intro', 'tech-stack', 'work-experience', 'projects', 'design-styles', 'art-collections']
+
+function updateActiveSection() {
+  const marker = window.innerHeight * 0.32
+  let current: string | null = null
+
+  for (const id of sectionIds) {
+    const el = document.getElementById(id)
+    if (!el) continue
+    if (el.getBoundingClientRect().top <= marker) current = id
+  }
+
+  activeSection.value = current
+}
+
+function isActiveLink(link: NavigationMenuItem) {
+  return typeof link.to === 'string'
+    && link.to.startsWith('/#')
+    && link.to.slice(2) === activeSection.value
+}
+
 function handleLocaleToggle() {
   toggleLocale()
   hidden.value = false
@@ -22,6 +44,7 @@ function handleLocaleToggle() {
 }
 
 function onScroll() {
+  updateActiveSection()
   const y = window.scrollY
   if (y < 10) {
     hidden.value = false
@@ -56,8 +79,13 @@ function handleNavClick(link: NavigationMenuItem, event: MouseEvent) {
 
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', updateActiveSection)
+  requestAnimationFrame(updateActiveSection)
 })
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', updateActiveSection)
+})
 </script>
 
 <template>
@@ -68,11 +96,18 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
     <div class="flex items-center justify-between gap-8">
       <NuxtLink
         to="/"
-        class="text-sm tracking-[0.28em]"
+        class="inline-flex items-center gap-2.5 text-sm tracking-[0.28em]"
         style="font-family: 'Montserrat', sans-serif; font-weight: 700;"
         :aria-label="locale === 'en' ? 'WYLONG home' : 'WYLONG 首页'"
       >
-        WYLONG
+        <span>WYLONG</span>
+        <img
+          src="/wylong-logo.png"
+          alt=""
+          class="h-7 w-auto sm:h-8"
+          draggable="false"
+          aria-hidden="true"
+        >
       </NuxtLink>
 
       <nav
@@ -85,48 +120,55 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           :key="link.label"
           :to="link.to"
           class="nav-link text-xs font-medium uppercase text-white/80 transition hover:text-white sm:text-sm"
-          :class="locale === 'en' ? 'tracking-[0.1em]' : 'tracking-[0.2em]'"
+          :class="[
+            locale === 'en' ? 'tracking-[0.1em]' : 'tracking-[0.2em]',
+            { 'nav-link-active': isActiveLink(link) }
+          ]"
           active-class="text-white"
           @click="handleNavClick(link, $event)"
         >
           {{ link.label }}
         </NuxtLink>
 
-        <button
-          type="button"
-          class="language-toggle cursor-clickable ml-1 inline-flex items-center gap-1 text-xs font-bold tracking-[0.12em] text-white/55 transition hover:text-white sm:text-sm"
-          :aria-label="locale === 'en' ? 'Switch to Chinese' : '切换到英文'"
-          @click="handleLocaleToggle"
-        >
-          <span
-            class="language-toggle-item"
-            :class="{ 'language-toggle-item--active': locale === 'zh' }"
-          >中</span>
-          <span class="language-toggle-separator">/</span>
-          <span
-            class="language-toggle-item"
-            :class="{ 'language-toggle-item--active': locale === 'en' }"
-          >EN</span>
-        </button>
+        <MagneticHover>
+          <button
+            type="button"
+            class="language-toggle cursor-clickable ml-1 inline-flex items-center gap-1 text-xs font-bold tracking-[0.12em] text-white/55 transition hover:text-white sm:text-sm"
+            :aria-label="locale === 'en' ? 'Switch to Chinese' : '切换到英文'"
+            @click="handleLocaleToggle"
+          >
+            <span
+              class="language-toggle-item"
+              :class="{ 'language-toggle-item--active': locale === 'zh' }"
+            >中</span>
+            <span class="language-toggle-separator">/</span>
+            <span
+              class="language-toggle-item"
+              :class="{ 'language-toggle-item--active': locale === 'en' }"
+            >EN</span>
+          </button>
+        </MagneticHover>
       </nav>
 
       <div class="flex items-center gap-4 lg:hidden">
-        <button
-          type="button"
-          class="language-toggle cursor-clickable inline-flex items-center gap-1 text-xs font-bold tracking-[0.12em] text-white/55 transition hover:text-white"
-          :aria-label="locale === 'en' ? 'Switch to Chinese' : '切换到英文'"
-          @click="handleLocaleToggle"
-        >
-          <span
-            class="language-toggle-item"
-            :class="{ 'language-toggle-item--active': locale === 'zh' }"
-          >中</span>
-          <span class="language-toggle-separator">/</span>
-          <span
-            class="language-toggle-item"
-            :class="{ 'language-toggle-item--active': locale === 'en' }"
-          >EN</span>
-        </button>
+        <MagneticHover>
+          <button
+            type="button"
+            class="language-toggle cursor-clickable inline-flex items-center gap-1 text-xs font-bold tracking-[0.12em] text-white/55 transition hover:text-white"
+            :aria-label="locale === 'en' ? 'Switch to Chinese' : '切换到英文'"
+            @click="handleLocaleToggle"
+          >
+            <span
+              class="language-toggle-item"
+              :class="{ 'language-toggle-item--active': locale === 'zh' }"
+            >中</span>
+            <span class="language-toggle-separator">/</span>
+            <span
+              class="language-toggle-item"
+              :class="{ 'language-toggle-item--active': locale === 'en' }"
+            >EN</span>
+          </button>
+        </MagneticHover>
         <details
           ref="mobileMenu"
           class="mobile-menu lg:hidden"
@@ -154,6 +196,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
               :key="`mobile-${link.label}`"
               :to="link.to"
               class="rounded-xl px-4 py-3 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white"
+              :class="{ 'bg-white/10 text-white': isActiveLink(link) }"
               active-class="bg-white/10 text-white"
               @click="handleNavClick(link, $event)"
             >
@@ -181,6 +224,14 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   transition: width 0.3s ease;
 }
 .nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link-active {
+  color: #fff;
+}
+
+.nav-link-active::after {
   width: 100%;
 }
 

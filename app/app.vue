@@ -4,7 +4,6 @@ const { locale } = useSiteI18n()
 
 const color = computed(() => colorMode.value === 'dark' ? '#020618' : 'white')
 const htmlLang = computed(() => locale.value === 'en' ? 'en' : 'zh-CN')
-const titleTemplate = computed(() => locale.value === 'en' ? '%s - Personal Portfolio and Tech Blog' : '%s - 个人简历与技术博客')
 
 useHead({
   meta: [
@@ -21,7 +20,6 @@ useHead({
 })
 
 useSeoMeta({
-  titleTemplate,
   twitterCard: 'summary_large_image'
 })
 </script>
@@ -33,6 +31,8 @@ useSeoMeta({
         <NuxtPage />
       </UMain>
     </NuxtLayout>
+
+    <GrainOverlay />
 
     <ClientOnly>
       <LoadingScreen />

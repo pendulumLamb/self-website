@@ -65,7 +65,7 @@ async function loadImages() {
 
 // Return the source rect for a 1:1 crop from the given image.
 // "上部分裁一下" → crop from top (y=0), center horizontally.
-function squareCrop(img: HTMLImageElement): { sx: number; sy: number; size: number } {
+function squareCrop(img: HTMLImageElement): { sx: number, sy: number, size: number } {
   const { naturalWidth: iw, naturalHeight: ih } = img
   const size = Math.min(iw, ih)
   // Vertical: cut 20% from top, 80% from bottom (keeps head area)
@@ -77,8 +77,8 @@ function squareCrop(img: HTMLImageElement): { sx: number; sy: number; size: numb
   return { sx, sy, size }
 }
 
-let frontCrop: { sx: number; sy: number; size: number } | null = null
-let backCrop: { sx: number; sy: number; size: number } | null = null
+let frontCrop: { sx: number, sy: number, size: number } | null = null
+let backCrop: { sx: number, sy: number, size: number } | null = null
 
 function fitCanvas() {
   if (!canvas.value || !container.value || !frontImg) return
@@ -127,8 +127,9 @@ function tick(now: number) {
     } else {
       const revDelay = getDelay(COLS - 1 - col, ROWS - 1 - row)
       const t = Math.max(0, Math.min(1, (elapsed - revDelay) / FLIP_DURATION))
-      arr[i] = arr[i] * (1 - easeInOutCubic(t))
-      if (arr[i] > 0.001) anyAnimating = true
+      const next = (arr[i] ?? 0) * (1 - easeInOutCubic(t))
+      arr[i] = next
+      if (next > 0.001) anyAnimating = true
       else arr[i] = 0
     }
   }
@@ -176,7 +177,7 @@ function draw() {
   for (let row = 0; row < ROWS; row++) {
     for (let col = 0; col < COLS; col++) {
       const idx = row * COLS + col
-      const p = arr[idx]
+      const p = arr[idx] ?? 0
 
       const x = col * tileW
       const y = row * tileH
@@ -258,7 +259,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="container" class="avatar-flip-wrap cursor-clickable" @mouseenter="onEnter" @mouseleave="onLeave">
+  <div
+    ref="container"
+    class="avatar-flip-wrap cursor-clickable"
+    @mouseenter="onEnter"
+    @mouseleave="onLeave"
+  >
     <img
       v-if="!isCanvasReady || hasLoadError"
       :src="frontSrc"

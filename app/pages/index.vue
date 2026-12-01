@@ -24,12 +24,10 @@ const { scrollY, easedScrollY } = useScrollY()
 const { height: windowHeight } = useWindowSize()
 const { locale, isEnglish } = useSiteI18n()
 
-const seoTitle = computed(() => locale.value === 'en'
-  ? 'WYLONG Portfolio'
-  : page.value?.seo.title || page.value?.title)
+const seoTitle = computed(() => page.value?.seo.title || '吴永龙 portfolio')
 const seoDescription = computed(() => locale.value === 'en'
   ? 'Personal portfolio of WYLONG, covering full-stack engineering, IoT, AI systems, visual design, projects, and art collections.'
-  : page.value?.seo.description || page.value?.description)
+  : page.value?.seo.description || '')
 
 useSeoMeta({
   title: seoTitle,
@@ -103,41 +101,16 @@ const aboutIntro = ref<HTMLElement | null>(null)
 const aboutIntroTop = ref(0)
 const hasAboutIntroMetrics = ref(false)
 
-// ---- Art collection scroll-driven reveal ----
-const artGrid = ref<HTMLElement | null>(null)
-const artCardRevealed = ref<boolean[]>([])
-
-function observeArtCards() {
-  if (!artGrid.value) return
-  const cards = artGrid.value.querySelectorAll<HTMLElement>('.art-collection-card')
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          const target = entry.target as HTMLElement
-          const idx = Number(target.dataset.index)
-          if (!isNaN(idx)) {
-            artCardRevealed.value[idx] = true
-            observer.unobserve(target)
-          }
-        }
-      }
-    },
-    { threshold: 0.2, rootMargin: '0px 0px -10% 0px' }
-  )
-  cards.forEach((card) => observer.observe(card))
-}
-
 // ---- Scatter → reassemble + Variable Proximity ----
 const aboutMouseX = ref(-9999)
 const aboutMouseY = ref(-9999)
 const PROX_RADIUS = 160
 
 // Flat correct chars, built after aboutIntroParagraphs is defined
-let correctChars: { char: string; index: number }[] = []
+let correctChars: { char: string, index: number }[] = []
 
 // Each character's random starting scatter offset (set once during init)
-interface CharScatter { x: number; y: number; rot: number }
+interface CharScatter { x: number, y: number, rot: number }
 let charScatters: CharScatter[] = []
 
 function initCharData() {
@@ -168,7 +141,7 @@ const charEls: Record<number, HTMLElement> = {}
 function setCharEl(index: number) {
   return (el: unknown) => {
     if (el instanceof HTMLElement) charEls[index] = el
-    else delete charEls[index]
+    else Reflect.deleteProperty(charEls, index)
   }
 }
 
@@ -192,7 +165,8 @@ function getCharRevealProgress(index: number): number {
 function getCombinedCharStyle(index: number): Record<string, string | number> {
   const t = getCharRevealProgress(index)
   // easeOutBack: characters snap into place
-  const c1 = 1.70158; const c3 = c1 + 1
+  const c1 = 1.70158
+  const c3 = c1 + 1
   const ease = t >= 1 ? 1 : 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2)
 
   const s = charScatters[index] ?? { x: 0, y: 0, rot: 0 }
@@ -233,11 +207,17 @@ const {
   closeImage: closeGalleryImage
 } = useArtGallery(artCollections)
 
-// Init art card reveal state after artCollections is defined
-watch(artCollections, collections => {
-  artCardRevealed.value = collections.map(() => false)
-  nextTick(() => observeArtCards())
-}, { immediate: true })
+const artCarouselItems = computed(() => artCollections.value.map(collection => ({
+  src: collection.cover,
+  alt: collection.title,
+  title: collection.title,
+  subtitle: collection.hint || workCountLabel(collection.images.length)
+})))
+
+function handleArtCarouselItemClick(_item: unknown, index: number) {
+  const collection = artCollections.value[index]
+  if (collection) openWorkCollection(collection.slug)
+}
 
 const indexedTechGroups = computed(() => {
   let index = 0
@@ -388,19 +368,6 @@ function getWorkCardStyle(index: number) {
   }
 }
 
-function handleArtCardMove(event: PointerEvent) {
-  const el = event.currentTarget as HTMLElement
-  const rect = el.getBoundingClientRect()
-  el.style.setProperty('--chroma-x', `${event.clientX - rect.left}px`)
-  el.style.setProperty('--chroma-y', `${event.clientY - rect.top}px`)
-  el.style.setProperty('--chroma-on', '1')
-}
-
-function handleArtCardLeave(event: PointerEvent) {
-  const el = event.currentTarget as HTMLElement
-  el.style.setProperty('--chroma-on', '0')
-}
-
 function updateScrollSectionMetrics() {
   if (aboutIntro.value) {
     aboutIntroTop.value = aboutIntro.value.getBoundingClientRect().top + window.scrollY
@@ -423,9 +390,6 @@ onMounted(() => {
   updateScrollSectionMetrics()
   window.addEventListener('resize', updateScrollSectionMetrics)
   requestAnimationFrame(updateScrollSectionMetrics)
-
-  // Art collection per-card scroll reveal
-  nextTick(() => observeArtCards())
 })
 
 onBeforeUnmount(() => {
@@ -456,7 +420,11 @@ onBeforeUnmount(() => {
         <div class="min-h-screen bg-white px-6 py-20 text-neutral-950 sm:px-10 lg:px-16 lg:py-28">
           <div class="mx-auto max-w-6xl">
             <div class="max-w-4xl">
-              <h2 id="about-intro" class="scroll-mt-20" :class="sectionTitleClass">
+              <h2
+                id="about-intro"
+                class="scroll-mt-20"
+                :class="sectionTitleClass"
+              >
                 {{ locale === 'en' ? 'About Me' : '个人简介' }}
               </h2>
             </div>
@@ -610,7 +578,7 @@ onBeforeUnmount(() => {
                         {{ experience.companyNote }}
                       </p>
 
-                      <ul class="mt-9 space-y-5 text-xl leading-8 font-semibold text-neutral-500 lg:text-2xl lg:leading-9">
+                      <ul class="mt-9 space-y-5 text-base leading-7 font-semibold text-neutral-500 lg:text-lg lg:leading-8">
                         <li
                           v-for="task in experience.tasks"
                           :key="task"
@@ -638,61 +606,35 @@ onBeforeUnmount(() => {
           <section
             class="relative mx-auto max-w-7xl pb-32 pt-8 sm:pt-12 lg:pb-40"
           >
-            <div id="design-styles" class="scroll-mt-16">
+            <div
+              id="design-styles"
+              class="scroll-mt-16"
+            >
               <h2 :class="sectionTitleClass">
                 {{ locale === 'en' ? 'Design Styles' : '设计风格' }}
               </h2>
               <ArtWorldMap class="mt-12 sm:mt-16" />
             </div>
 
-            <div id="art-collections" class="scroll-mt-16 mt-14 sm:mt-16">
+            <div
+              id="art-collections"
+              class="scroll-mt-16 mt-14 sm:mt-16"
+            >
               <h2 :class="sectionTitleClass">
                 {{ locale === 'en' ? 'Art Collections' : '艺术作品集' }}
               </h2>
             </div>
 
-            <div ref="artGrid" class="art-collection-grid mt-14 sm:mt-16">
-              <button
-                v-for="(collection, index) in artCollections"
-                :key="collection.slug"
-                type="button"
-                class="art-collection-card group text-left"
-                :class="artCardRevealed[index] ? 'art-card-show' : 'art-card-hide'"
-                :data-index="index"
-                @click="openWorkCollection(collection.slug)"
-              >
-                <div
-                  class="art-collection-image-wrap"
-                  @pointermove="handleArtCardMove"
-                  @pointerenter="handleArtCardMove"
-                  @pointerleave="handleArtCardLeave"
-                >
-                  <img
-                    :src="collection.cover"
-                    :alt="locale === 'en' ? `${collection.title} cover` : `${collection.title}封面`"
-                    class="art-collection-image art-collection-image--gray"
-                    loading="lazy"
-                  >
-                  <img
-                    :src="collection.cover"
-                    :alt="locale === 'en' ? `${collection.title} color cover` : `${collection.title}封面彩色`"
-                    class="art-collection-image art-collection-image--color"
-                    loading="lazy"
-                    aria-hidden="true"
-                  >
-                </div>
-                <div class="mt-4">
-                  <p class="font-mono text-sm tracking-wide text-neutral-500">
-                    {{ String(index + 1).padStart(2, '0') }}.
-                  </p>
-                  <h3 class="mt-2 text-3xl font-black tracking-tight text-neutral-950 sm:text-4xl">
-                    {{ collection.title }}
-                  </h3>
-                  <p class="mt-3 text-sm font-semibold text-neutral-500">
-                    {{ collection.hint || workCountLabel(collection.images.length) }}
-                  </p>
-                </div>
-              </button>
+            <div class="mx-auto mt-8 h-[540px] max-w-6xl sm:mt-10 sm:h-[620px] lg:h-[700px]">
+              <ClientOnly>
+                <ArtCircularCarousel
+                  :items="artCarouselItems"
+                  :card-width="360"
+                  :gap="24"
+                  :captions="true"
+                  :on-item-click="handleArtCarouselItemClick"
+                />
+              </ClientOnly>
             </div>
           </section>
         </div>
@@ -725,141 +667,5 @@ onBeforeUnmount(() => {
 
 .tech-item:hover .tech-item-icon {
   transform: scale(1.18) rotate(-4deg);
-}
-
-.art-collection-grid {
-  display: grid;
-  max-width: 64rem;
-  margin-left: auto;
-  margin-right: auto;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(3rem, 6vw, 7rem) clamp(3rem, 9vw, 9rem);
-  align-items: start;
-}
-
-.art-collection-card {
-  display: block;
-  appearance: none;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-
-/* Scroll reveal per card — slide in from left/right based on grid column */
-.art-card-hide {
-  opacity: 0;
-  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Odd cards (left column): slide in from left */
-.art-collection-card:nth-child(odd).art-card-hide {
-  transform: translateX(-80px);
-}
-
-/* Even cards (right column): slide in from right */
-.art-collection-card:nth-child(even).art-card-hide {
-  transform: translateX(80px);
-}
-
-.art-card-show {
-  opacity: 1;
-  transform: translateX(0);
-  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.art-collection-card:nth-child(1) {
-  grid-column: 1;
-}
-
-.art-collection-card:nth-child(2) {
-  grid-column: 2;
-  margin-top: 8rem;
-}
-
-.art-collection-card:nth-child(3) {
-  grid-column: 1;
-  margin-top: -1rem;
-}
-
-.art-collection-card:nth-child(4) {
-  grid-column: 2;
-  margin-top: 7rem;
-}
-
-.art-collection-card:nth-child(5) {
-  grid-column: 1;
-  margin-top: -1rem;
-}
-
-.art-collection-image-wrap {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1 / 1;
-  background: #f5f5f4;
-  --chroma-x: 50%;
-  --chroma-y: 50%;
-  --chroma-on: 0;
-  --chroma-radius: 340px;
-}
-
-.art-collection-image {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition:
-    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 850ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.art-collection-image--gray {
-  filter: grayscale(1) contrast(0.96);
-}
-
-.art-collection-image--color {
-  opacity: var(--chroma-on, 0);
-  -webkit-mask-image: radial-gradient(
-    circle var(--chroma-radius) at var(--chroma-x) var(--chroma-y),
-    #000 0%,
-    #000 45%,
-    transparent 78%
-  );
-  mask-image: radial-gradient(
-    circle var(--chroma-radius) at var(--chroma-x) var(--chroma-y),
-    #000 0%,
-    #000 45%,
-    transparent 78%
-  );
-  transition:
-    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 850ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 220ms ease-out;
-}
-
-.art-collection-card:hover .art-collection-image {
-  transform: scale(1.045);
-}
-
-.art-collection-card:hover .art-collection-image--color {
-  filter: saturate(1.12) contrast(1.04);
-}
-
-@media (max-width: 768px) {
-  .art-collection-grid {
-    max-width: 100%;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-
-  .art-collection-card:nth-child(n) {
-    grid-column: auto;
-    margin-top: 0;
-  }
-
-  .art-collection-card:nth-child(n) .art-collection-image-wrap {
-    aspect-ratio: 1 / 1;
-  }
 }
 </style>

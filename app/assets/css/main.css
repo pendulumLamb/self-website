@@ -83,6 +83,11 @@ body::-webkit-scrollbar {
   }
 }
 
+:where(a, button, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 4px;
+}
+
 :root {
   --ui-container: var(--container-4xl);
 

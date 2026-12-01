@@ -9,6 +9,27 @@ const props = defineProps<{
 const { height: windowHeight } = useWindowSize()
 const { locale } = useSiteI18n()
 
+const pointerX = ref(0)
+const pointerY = ref(0)
+let reduceMotion = false
+
+onMounted(() => {
+  reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+})
+
+function onPointerMove(event: PointerEvent) {
+  if (reduceMotion || event.pointerType !== 'mouse') return
+  const halfWidth = window.innerWidth / 2
+  const halfHeight = window.innerHeight / 2
+  pointerX.value = Math.max(-1, Math.min(1, (event.clientX - halfWidth) / halfWidth))
+  pointerY.value = Math.max(-1, Math.min(1, (event.clientY - halfHeight) / halfHeight))
+}
+
+function onPointerLeave() {
+  pointerX.value = 0
+  pointerY.value = 0
+}
+
 const backMountainLimit = computed(() => windowHeight.value < 768 ? 150 : 200)
 const midMountainLimit = computed(() => windowHeight.value < 768 ? 90 : 100)
 
@@ -45,6 +66,8 @@ const { displayText, cursorVisible } = useTypewriter(heroPhrases, {
   <section
     class="sticky top-0 z-0 h-screen overflow-hidden bg-[#1A1A1A]"
     :style="heroParallaxStyle"
+    @pointermove="onPointerMove"
+    @pointerleave="onPointerLeave"
   >
     <div class="absolute inset-0 z-0 bg-gradient-to-b from-[#1a1a1a] via-[#2d2d2d] to-[#1a1a1a]" />
 
@@ -55,7 +78,10 @@ const { displayText, cursorVisible } = useTypewriter(heroPhrases, {
 
     <div
       class="animate-pulse-slow absolute inset-0 z-0 opacity-80 transition-opacity duration-1000"
-      :style="{ opacity: Math.min(Math.max((progress - 100) / 400, 0), 0.8) }"
+      :style="{
+        opacity: Math.min(Math.max((progress - 100) / 400, 0), 0.8),
+        transform: `translate3d(${pointerX * 3}px, ${pointerY * 3}px, 0)`
+      }"
     >
       <svg
         class="size-full text-white/40"
@@ -121,7 +147,10 @@ const { displayText, cursorVisible } = useTypewriter(heroPhrases, {
 
     <div
       class="absolute inset-0 z-0 transition-opacity duration-1000"
-      :style="{ opacity: Math.min(Math.max((progress - 200) / 600, 0), 1) }"
+      :style="{
+        opacity: Math.min(Math.max((progress - 200) / 600, 0), 1),
+        transform: `translate3d(${pointerX * 5}px, ${pointerY * 5}px, 0)`
+      }"
     >
       <svg
         class="size-full text-white"
@@ -175,7 +204,7 @@ const { displayText, cursorVisible } = useTypewriter(heroPhrases, {
       class="absolute left-1/2 z-10 size-32 rounded-full transition-transform duration-75 ease-out md:size-48"
       :style="{
         top: '50%',
-        transform: `translate(-50%, ${Math.max(150 - progress * 0.4, -300)}px)`,
+        transform: `translate(calc(-50% + ${pointerX * 10}px), ${Math.max(150 - progress * 0.4, -300) + pointerY * 6}px)`,
         opacity: Math.min(Math.max((progress - 200) / 600, 0), 1),
         filter: `brightness(${0.5 + Math.min(progress / 1000, 1)}) drop-shadow(0 0 ${Math.min(progress / 15, 100)}px rgba(255,255,255,${Math.min(progress / 1200, 0.8)}))`
       }"
@@ -186,7 +215,7 @@ const { displayText, cursorVisible } = useTypewriter(heroPhrases, {
 
     <div
       class="absolute right-0 bottom-0 left-0 z-20 h-[40vh] text-[#2a2a2a] transition-transform duration-75 ease-out md:h-[60vh]"
-      :style="{ transform: `translateY(${Math.min(progress * 0.15, backMountainLimit)}px)` }"
+      :style="{ transform: `translate3d(${pointerX * 8}px, ${Math.min(progress * 0.15, backMountainLimit) + pointerY * 4}px, 0)` }"
     >
       <svg
         class="size-full"
@@ -202,7 +231,7 @@ const { displayText, cursorVisible } = useTypewriter(heroPhrases, {
 
     <div
       class="absolute right-0 bottom-0 left-0 z-30 h-[30vh] text-[#1f1f1f] transition-transform duration-75 ease-out md:h-[50vh]"
-      :style="{ transform: `translateY(${Math.min(progress * 0.08, midMountainLimit)}px)` }"
+      :style="{ transform: `translate3d(${pointerX * 14}px, ${Math.min(progress * 0.08, midMountainLimit) + pointerY * 7}px, 0)` }"
     >
       <svg
         class="size-full"
@@ -216,7 +245,10 @@ const { displayText, cursorVisible } = useTypewriter(heroPhrases, {
       </svg>
     </div>
 
-    <div class="pointer-events-none absolute right-0 bottom-0 left-0 z-40 flex h-[20vh] items-end justify-center md:h-[40vh]">
+    <div
+      class="pointer-events-none absolute right-0 bottom-0 left-0 z-40 flex h-[20vh] items-end justify-center transition-transform duration-75 ease-out md:h-[40vh]"
+      :style="{ transform: `translate3d(${pointerX * 6}px, ${pointerY * 3}px, 0)` }"
+    >
       <div class="relative mb-[-1px] h-full w-12 text-[#0d0d0d] md:w-32">
         <svg
           class="size-full overflow-visible"

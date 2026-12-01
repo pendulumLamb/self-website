@@ -90,10 +90,10 @@ function charTransform(c: PlacedChar) {
     :class="[className, { 'is-exiting': exiting }]"
     :style="{
       '--spin-duration': `${spinDuration}s`,
-      width: containerSize,
-      height: containerSize,
+      'width': containerSize,
+      'height': containerSize,
       fontFamily,
-      fontWeight: String(fontWeight)
+      'fontWeight': String(fontWeight)
     }"
   >
     <span

@@ -28,7 +28,11 @@ watch(visible, (v) => {
 
 <template>
   <Transition name="loading-slide">
-    <div v-if="visible" class="loading-screen" :class="{ 'is-exiting': exiting }">
+    <div
+      v-if="visible"
+      class="loading-screen"
+      :class="{ 'is-exiting': exiting }"
+    >
       <div
         class="ring-wrap"
         @mouseenter="hovering = true && !exiting"

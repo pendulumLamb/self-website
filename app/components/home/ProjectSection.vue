@@ -32,6 +32,10 @@ const showQrPreview = computed(() => {
   return hoveringPreviewEntry.value && !!hoveredProject.value?.previewQr
 })
 
+const imagePreviewOpacity = computed(() => {
+  return hoveredProjectIndex.value === null || hoveringPreviewEntry.value ? 0 : 1
+})
+
 const projectPreviewStyle = computed(() => {
   const margin = 16
   const cornerGap = 4
@@ -67,7 +71,7 @@ const projectPreviewStyle = computed(() => {
     const aboveClickY = Math.min(Math.max(projectPreviewPosition.value.y - previewHeight - 6, margin), maxY)
 
     return {
-      opacity: hoveredProjectIndex.value === null ? 0 : 1,
+      opacity: imagePreviewOpacity.value,
       width: `${previewWidth}px`,
       height: `${previewHeight}px`,
       transform: `translate3d(${centeredX}px, ${aboveClickY}px, 0) scale(${hoveredProjectIndex.value === null ? 0.96 : 1})`
@@ -86,7 +90,7 @@ const projectPreviewStyle = computed(() => {
   const y = Math.min(Math.max(projectPreviewPosition.value.y - previewHeight - desktopGap, margin), maxY)
 
   return {
-    opacity: hoveredProjectIndex.value === null ? 0 : 1,
+    opacity: imagePreviewOpacity.value,
     width: `${previewWidth}px`,
     height: `${previewHeight}px`,
     transform: `translate3d(${x}px, ${y}px, 0) scale(${hoveredProjectIndex.value === null ? 0.96 : 1})`
@@ -204,83 +208,91 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="preview-entry-shell mt-7 flex justify-end">
-              <button
-                v-if="project.previewQr"
-                type="button"
-                class="preview-entry relative inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold text-neutral-500 select-none sm:text-base"
-                @mouseenter="handlePreviewEntryEnter"
-                @mouseleave="handlePreviewEntryLeave"
-                @focus="handlePreviewEntryEnter"
-                @blur="handlePreviewEntryLeave"
-              >
-                <svg
-                  class="preview-entry-stroke"
-                  viewBox="0 0 100 40"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
+              <MagneticHover>
+                <button
+                  v-if="project.previewQr"
+                  type="button"
+                  class="preview-entry relative inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold text-neutral-500 select-none sm:text-base"
+                  @mouseenter="handlePreviewEntryEnter"
+                  @mouseleave="handlePreviewEntryLeave"
+                  @focus="handlePreviewEntryEnter"
+                  @blur="handlePreviewEntryLeave"
                 >
-                  <rect
-                    x="1"
-                    y="1"
-                    width="98"
-                    height="38"
-                    rx="19"
-                    ry="19"
-                  />
-                </svg>
-                <span class="preview-entry-label relative z-10">{{ previewEntryLabel }}</span>
-              </button>
+                  <svg
+                    class="preview-entry-stroke"
+                    viewBox="0 0 100 40"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="1"
+                      y="1"
+                      width="98"
+                      height="38"
+                      rx="19"
+                      ry="19"
+                    />
+                  </svg>
+                  <span class="preview-entry-label relative z-10">{{ previewEntryLabel }}</span>
+                </button>
 
-              <a
-                v-else-if="project.previewUrl"
-                :href="project.previewUrl"
-                target="_blank"
-                rel="noreferrer"
-                class="preview-entry relative inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold text-neutral-500 select-none sm:text-base"
-                @click.stop
-              >
-                <svg
-                  class="preview-entry-stroke"
-                  viewBox="0 0 100 40"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
+                <a
+                  v-else-if="project.previewUrl"
+                  :href="project.previewUrl"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="preview-entry relative inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold text-neutral-500 select-none sm:text-base"
+                  @click.stop
+                  @mouseenter="handlePreviewEntryEnter"
+                  @mouseleave="handlePreviewEntryLeave"
+                  @focus="handlePreviewEntryEnter"
+                  @blur="handlePreviewEntryLeave"
                 >
-                  <rect
-                    x="1"
-                    y="1"
-                    width="98"
-                    height="38"
-                    rx="19"
-                    ry="19"
-                  />
-                </svg>
-                <span class="preview-entry-label relative z-10">{{ previewEntryLabel }}</span>
-              </a>
+                  <svg
+                    class="preview-entry-stroke"
+                    viewBox="0 0 100 40"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="1"
+                      y="1"
+                      width="98"
+                      height="38"
+                      rx="19"
+                      ry="19"
+                    />
+                  </svg>
+                  <span class="preview-entry-label relative z-10">{{ previewEntryLabel }}</span>
+                </a>
 
-              <span
-                v-else
-                class="preview-entry relative inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold text-neutral-400 select-none sm:text-base"
-              >
-                <svg
-                  class="preview-entry-stroke"
-                  viewBox="0 0 100 40"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
+                <span
+                  v-else
+                  class="preview-entry relative inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold text-neutral-400 select-none sm:text-base"
+                  @mouseenter="handlePreviewEntryEnter"
+                  @mouseleave="handlePreviewEntryLeave"
                 >
-                  <rect
-                    x="1"
-                    y="1"
-                    width="98"
-                    height="38"
-                    rx="19"
-                    ry="19"
-                  />
-                </svg>
-                <span class="preview-entry-label relative z-10">{{ previewEntryLabel }}</span>
-                <span class="preview-tooltip pointer-events-none absolute left-1/2 top-full z-20 mt-3 w-max max-w-[18rem] -translate-x-1/2 rounded-full bg-neutral-950 px-4 py-2 text-xs font-semibold whitespace-nowrap text-white opacity-0 shadow-xl transition duration-200">
-                  {{ project.previewDisabledTip || unavailablePreviewLabel }}
+                  <svg
+                    class="preview-entry-stroke"
+                    viewBox="0 0 100 40"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="1"
+                      y="1"
+                      width="98"
+                      height="38"
+                      rx="19"
+                      ry="19"
+                    />
+                  </svg>
+                  <span class="preview-entry-label relative z-10">{{ previewEntryLabel }}</span>
+                  <span class="preview-tooltip pointer-events-none absolute left-1/2 top-full z-20 mt-3 w-max max-w-[18rem] -translate-x-1/2 rounded-full bg-neutral-950 px-4 py-2 text-xs font-semibold whitespace-nowrap text-white opacity-0 shadow-xl transition duration-200">
+                    {{ project.previewDisabledTip || unavailablePreviewLabel }}
+                  </span>
                 </span>
-              </span>
+              </MagneticHover>
             </div>
           </div>
         </div>

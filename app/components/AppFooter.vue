@@ -14,11 +14,6 @@ function updateWechatQrPosition() {
   }
 }
 
-function openWechatQr() {
-  updateWechatQrPosition()
-  showWechatQr.value = true
-}
-
 function toggleWechatQr() {
   // Click toggles: if currently shown (or assembling), dissolve away; otherwise open.
   if (qrState === 'shown' || qrState === 'showing') {
@@ -40,14 +35,6 @@ function handleDocumentPointerDown(event: PointerEvent) {
   startDissolve()
 }
 
-function keepQrOpen() {
-  if (qrState === 'hiding') {
-    stopAnimation()
-    qrState = 'shown'
-    isDissolving.value = false
-  }
-}
-
 // ---- Fragment assembly / dissolve animation ----
 const FRAGMENT_SIZE = 10
 const isDissolving = ref(false)
@@ -56,12 +43,22 @@ let fragments: Fragment[] = []
 let animFrame = 0
 
 interface Fragment {
-  sx: number; sy: number; sw: number; sh: number
-  dx: number; dy: number; dw: number; dh: number
-  startX: number; startY: number
-  targetX: number; targetY: number
-  rotation: number; targetRotation: number
-  opacity: number; targetOpacity: number
+  sx: number
+  sy: number
+  sw: number
+  sh: number
+  dx: number
+  dy: number
+  dw: number
+  dh: number
+  startX: number
+  startY: number
+  targetX: number
+  targetY: number
+  rotation: number
+  targetRotation: number
+  opacity: number
+  targetOpacity: number
 }
 
 function initFragments() {
@@ -152,8 +149,10 @@ function startAssembly() {
       animFrame = requestAnimationFrame(step)
     } else {
       for (const f of fragments) {
-        f.startX = f.targetX; f.startY = f.targetY
-        f.rotation = 0; f.opacity = 1
+        f.startX = f.targetX
+        f.startY = f.targetY
+        f.rotation = 0
+        f.opacity = 1
       }
       drawFrame(1)
       qrState = 'shown'
@@ -183,8 +182,10 @@ function startDissolve() {
   const cx = qrCanvas.value?.width ? qrCanvas.value.width / 2 : 96
   const cy = qrCanvas.value?.height ? qrCanvas.value.height / 2 : 96
   for (const f of fragments) {
-    f.startX = f.targetX; f.startY = f.targetY
-    f.rotation = 0; f.opacity = 1
+    f.startX = f.targetX
+    f.startY = f.targetY
+    f.rotation = 0
+    f.opacity = 1
     const angle = Math.random() * Math.PI * 2
     const dist = 40 + Math.random() * 90
     f.targetX = cx + Math.cos(angle) * dist
@@ -229,7 +230,9 @@ watch(showWechatQr, async (visible) => {
     if (!qrImage || !qrImage.complete) {
       qrImage = new Image()
       qrImage.src = '/contact-wechat-qr.jpg'
-      await new Promise<void>((resolve) => { qrImage!.onload = () => resolve() })
+      await new Promise<void>((resolve) => {
+        qrImage!.onload = () => resolve()
+      })
     }
 
     await nextTick()
@@ -246,12 +249,12 @@ watch(showWechatQr, async (visible) => {
 // Word cycling scramble: WYLONG → ART → TECH → DESIGN → WYLONG → ...
 const WORDS = [
   { text: 'WYLONG', color: '#ffffff' },
-  { text: 'ART',    color: '#fde047' },
-  { text: 'TECH',   color: '#4FC08D' },
+  { text: 'ART', color: '#fde047' },
+  { text: 'TECH', color: '#4FC08D' },
   { text: 'DESIGN', color: '#ec4899' }
 ]
-const currentColor = ref(WORDS[0].color)
-const displayChars = ref<string[]>(WORDS[0].text.split(''))
+const currentColor = ref(WORDS[0]!.color)
+const displayChars = ref<string[]>(WORDS[0]!.text.split(''))
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 // Hyperspeed background options — full cyberpunk / synthwave neon tunnel
@@ -303,24 +306,28 @@ let cycleTimer: ReturnType<typeof setTimeout> | null = null
 let scrambleIntervals: ReturnType<typeof setInterval>[] = []
 
 function scrambleTo(index: number) {
-  const target = WORDS[index].text
+  const target = WORDS[index]?.text ?? WORDS[0]!.text
   const maxLen = Math.max(displayChars.value.length, target.length)
   scrambleIntervals.forEach(clearInterval)
   scrambleIntervals = []
   for (let i = 0; i < maxLen; i++) {
     const interval = setInterval(() => {
       if (i < displayChars.value.length) {
-        displayChars.value[i] = CHARS[Math.floor(Math.random() * CHARS.length)]
+        displayChars.value[i] = CHARS[Math.floor(Math.random() * CHARS.length)] ?? 'A'
       }
     }, 50)
     scrambleIntervals.push(interval)
     setTimeout(() => {
       clearInterval(interval)
-      if (i < target.length) { displayChars.value[i] = target[i] }
-      currentColor.value = WORDS[index].color
+      if (i < target.length) {
+        displayChars.value[i] = target[i] ?? ''
+      }
+      currentColor.value = WORDS[index]?.color ?? '#ffffff'
     }, 250 + i * 100)
   }
-  setTimeout(() => { displayChars.value = target.split('') }, 250 + (maxLen - 1) * 100 + 50)
+  setTimeout(() => {
+    displayChars.value = target.split('')
+  }, 250 + (maxLen - 1) * 100 + 50)
 }
 
 function startCycle() {
@@ -335,7 +342,9 @@ function startCycle() {
   next()
 }
 
-onMounted(() => { setTimeout(startCycle, 1500) })
+onMounted(() => {
+  setTimeout(startCycle, 1500)
+})
 onBeforeUnmount(() => {
   if (cycleTimer) clearTimeout(cycleTimer)
   scrambleIntervals.forEach(clearInterval)
@@ -364,21 +373,58 @@ onBeforeUnmount(() => {
         style="font-family: 'Montserrat', sans-serif; font-weight: 700;"
         :style="{ color: currentColor }"
       >
-        <span v-for="(char, i) in displayChars" :key="i" class="inline-block">{{ char }}</span>
+        <span
+          v-for="(char, i) in displayChars"
+          :key="i"
+          class="inline-block"
+        >{{ char }}</span>
       </p>
 
       <div class="flex items-center justify-center gap-4 sm:col-start-3 sm:justify-self-end">
         <div class="relative">
-          <button ref="wechatButton" type="button" class="footer-social-button" aria-label="微信" @click="toggleWechatQr">
-            <UIcon name="i-simple-icons-wechat" class="size-5" />
-          </button>
+          <MagneticHover>
+            <button
+              ref="wechatButton"
+              type="button"
+              class="footer-social-button"
+              aria-label="微信"
+              @click="toggleWechatQr"
+            >
+              <UIcon
+                name="i-simple-icons-wechat"
+                class="size-5"
+              />
+            </button>
+          </MagneticHover>
         </div>
-        <a href="https://space.bilibili.com/3546668196694295/upload/video" target="_blank" rel="noreferrer" class="footer-social-button" aria-label="Bilibili">
-          <UIcon name="i-simple-icons-bilibili" class="size-5" />
-        </a>
-        <a href="https://github.com/pendulumLamb" target="_blank" rel="noreferrer" class="footer-social-button" aria-label="GitHub">
-          <UIcon name="i-simple-icons-github" class="size-5" />
-        </a>
+        <MagneticHover>
+          <a
+            href="https://space.bilibili.com/3546668196694295/upload/video"
+            target="_blank"
+            rel="noreferrer"
+            class="footer-social-button"
+            aria-label="Bilibili"
+          >
+            <UIcon
+              name="i-simple-icons-bilibili"
+              class="size-5"
+            />
+          </a>
+        </MagneticHover>
+        <MagneticHover>
+          <a
+            href="https://github.com/pendulumLamb"
+            target="_blank"
+            rel="noreferrer"
+            class="footer-social-button"
+            aria-label="GitHub"
+          >
+            <UIcon
+              name="i-simple-icons-github"
+              class="size-5"
+            />
+          </a>
+        </MagneticHover>
       </div>
     </div>
 
@@ -389,7 +435,10 @@ onBeforeUnmount(() => {
         class="fixed z-[300] w-48 -translate-x-1/2 -translate-y-full rounded-2xl border border-neutral-200 bg-white/95 backdrop-blur-xl overflow-hidden"
         :style="{ left: `${wechatQrPosition.left}px`, top: `${wechatQrPosition.top}px` }"
       >
-        <canvas ref="qrCanvas" class="block w-full" />
+        <canvas
+          ref="qrCanvas"
+          class="block w-full"
+        />
       </div>
     </Teleport>
   </footer>
