@@ -15,7 +15,7 @@ const isHome = computed(() => {
 let committedY = 0
 
 const activeSection = ref<string | null>(null)
-const sectionIds = ['about-intro', 'tech-stack', 'work-experience', 'projects', 'design-styles', 'art-collections']
+const sectionIds = ['about-intro', 'tech-stack', 'projects', 'design-styles', 'art-collections']
 
 function updateActiveSection() {
   const marker = window.innerHeight * 0.32
@@ -96,11 +96,9 @@ onBeforeUnmount(() => {
     <div class="flex items-center justify-between gap-8">
       <NuxtLink
         to="/"
-        class="inline-flex items-center gap-2.5 text-sm tracking-[0.28em]"
-        style="font-family: 'Montserrat', sans-serif; font-weight: 700;"
+        class="inline-flex items-center"
         :aria-label="locale === 'en' ? 'WYLONG home' : 'WYLONG 首页'"
       >
-        <span>WYLONG</span>
         <img
           src="/wylong-logo.png"
           alt=""

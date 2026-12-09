@@ -19,6 +19,7 @@
 		"@nuxt/ui": "^4.8.2",
 		"@vueuse/nuxt": "^14.3.0",
 		"d3": "^7.9.0",
+		"gsap": "^3.15.1",
 		"nuxt": "^4.4.6",
 		"nuxt-bits": "^0.1.6",
 		"postprocessing": "^6.39.1",

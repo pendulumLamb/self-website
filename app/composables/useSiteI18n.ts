@@ -21,10 +21,6 @@ const navCopy: Record<SiteLocale, NavigationMenuItem[]> = {
     icon: 'i-lucide-code-2',
     to: '/#tech-stack'
   }, {
-    label: '履历',
-    icon: 'i-lucide-briefcase-business',
-    to: '/#work-experience'
-  }, {
     label: '项目',
     icon: 'i-lucide-folder',
     to: '/#projects'
@@ -49,10 +45,6 @@ const navCopy: Record<SiteLocale, NavigationMenuItem[]> = {
     label: 'Stack',
     icon: 'i-lucide-code-2',
     to: '/#tech-stack'
-  }, {
-    label: 'Career',
-    icon: 'i-lucide-briefcase-business',
-    to: '/#work-experience'
   }, {
     label: 'Projects',
     icon: 'i-lucide-folder',

@@ -10,14 +10,6 @@ export interface TechGroup {
   items: TechItem[]
 }
 
-export interface WorkExperience {
-  period: string
-  company: string
-  companyNote?: string
-  role: string
-  tasks: string[]
-}
-
 export interface Project {
   title: string
   subtitle: string
@@ -44,10 +36,6 @@ export interface ArtCollection {
 
 function workImageList(folder: string, files: string[]) {
   return files.map(file => `/works/collections/${folder}/${file}`)
-}
-
-export function getWorkCountLabel(isEnglish: boolean, count: number) {
-  return isEnglish ? `${count} works` : `${count} 张作品`
 }
 
 export function getAboutIntroParagraphs(isEnglish: boolean) {
@@ -219,44 +207,6 @@ export function getTechGroups(isEnglish: boolean): TechGroup[] {
       logo: '/tech-logos/tapnow.png'
     }]
   }]
-}
-
-export function getWorkExperiences(isEnglish: boolean): WorkExperience[] {
-  return isEnglish
-    ? [{
-        period: '2025.02-2026.11',
-        company: 'Shanghai Yongxing Trading Co., Ltd.',
-        role: 'Technical Engineer',
-        tasks: ['Managed daily operations and warehouse management for the e-commerce company, and handled technical development based on business needs.', 'Provided operational support for e-commerce activities, assisting with daily graphic design and AI video generation and editing, primarily using ComfyUI, Codex, and other agents to improve visual content production efficiency.', 'Participated in daily store operations across JD, Taobao, Tmall, and Douyin, ensuring stable multi-platform business operations.', 'Independently built management systems, AI agents, and automation tools to improve production efficiency and operational automation.', 'Maintained ERP software, developed interfaces for inventory statistics, data analysis, and financial integration; built a content management system for images, videos, and copy, deployed on the internal network for employee access.']
-      }, {
-        period: '2023.07-2025.02',
-        company: 'Xiangyi Software Technology Co., Ltd.',
-        role: 'Full-stack Engineer',
-        tasks: ['Designed software UI prototypes, produced design prototypes and supporting assets, and led the full lifecycle of development, testing, deployment, and launch.', 'Maintained and developed the company\'s core platform built with Spring Boot and Vue 3, covering user fund processing, multi-level agent permission management, and bank-enterprise direct connection.', 'Led the development of a Python-based data analysis module and expanded FastAPI backend functionality.', 'Delivered multiple outsourced projects across smart hardware, mini programs, apps, and websites.', 'Led the development team in project analysis, formulated development plans, and drove efficient execution.', 'Handled sales coordination for the company\'s hardware products.']
-      }, {
-        period: '2023.02-2023.07',
-        company: 'Bitech Automotive Electronics (Wuhu) Co., Ltd.',
-        companyNote: 'Formerly Bosch Automotive Electronics (Wuhu) Co., Ltd.',
-        role: 'Test Engineer',
-        tasks: ['Used CAN tools to perform diagnostic testing on automotive instrument clusters, ensuring product performance and reliability met standards.', 'Wrote detailed test cases covering various driving scenarios and fault conditions to improve test coverage and accuracy.', 'Wrote CAPL scripts to automate test processes and improve testing efficiency and coverage.', 'Stationed on-site at the port, supervising the operation and maintenance of test equipment to ensure a stable and secure test environment.', 'Performed in-vehicle network debugging, resolved network faults, and optimized data transmission performance to improve vehicle communication efficiency.']
-      }]
-    : [{
-        period: '2025.02-2026.11',
-        company: '上海邕兴贸易有限公司',
-        role: '技术工程师',
-        tasks: ['负责电商公司日常运营和仓库管理，并根据业务需求进行技术开发。', '负责电商产业相关运维支持，协助完成日常美工出图及 AI 视频生成与剪辑，主要使用 ComfyUI、Codex 及其他 Agent 进行内容产出。', '参与京东、淘宝、天猫及抖音等平台的店铺日常运营，保障多平台业务稳定运行。', '独立搭建管理系统、AI Agent 和自动化工具，提升生产效率与运维自动化水平。', '维护 ERP 软件，开发进销存统计、数据分析和财务对接接口；搭建内容管理系统管理图片、视频、文案等资产，部署在内网供员工取用。']
-      }, {
-        period: '2023.07-2025.02',
-        company: '享易软件科技有限公司',
-        role: '全栈工程师',
-        tasks: ['负责软件 UI 原型设计，输出设计原型及配套素材，并主导开发、测试、部署及上线全流程。', '维护并开发公司基于 Spring Boot 与 Vue 3 构建的核心平台，涵盖用户资金处理、多级代理权限管理及银企直连功能。', '主导基于 Python 的数据分析模块及 FastAPI 后端功能扩展。', '承担多个外包项目开发工作，涵盖智能硬件、小程序、App 及网站等多类型产品。', '领导开发小组进行项目分析，制定开发计划并推动项目高效执行。', '负责公司硬件产品销售对接。']
-      }, {
-        period: '2023.02-2023.07',
-        company: '伯泰克汽车电子（芜湖）有限公司',
-        companyNote: '前博世汽车电子（芜湖）有限公司',
-        role: '测试工程师',
-        tasks: ['利用 CAN 工具进行汽车仪表主机的诊断测试，确保产品性能和可靠性符合标准。', '编写详细的测试用例，覆盖各种驾驶场景和故障条件，提高测试的全面性和准确性。', '编写 CAPL 脚本，实现自动化测试流程，提高测试效率和覆盖率。', '在港口现场驻场，监督测试设备的运行和维护，确保测试环境稳定安全。', '进行车载网络调试，解决网络故障，优化数据传输性能，提升车辆通信效率。']
-      }]
 }
 
 export function getProjects(isEnglish: boolean): Project[] {

@@ -2,7 +2,7 @@
 
 🌐 **访问网站：[www.wylong.uno](https://www.wylong.uno)**
 
-基于 [nuxt-ui-templates/portfolio](https://github.com/nuxt-ui-templates/portfolio) 演化而来的单页个人作品集，展示个人简介、技术栈、工作履历、项目经验、设计风格与艺术作品集，支持中英文切换和滚动驱动的交互动画。
+基于 [nuxt-ui-templates/portfolio](https://github.com/nuxt-ui-templates/portfolio) 演化而来的单页个人作品集，展示个人简介、技术栈、项目经验、设计风格与艺术作品集，支持中英文切换和滚动驱动的交互动画。
 
 ## 技术栈
 

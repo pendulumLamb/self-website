@@ -3,9 +3,7 @@ import {
   getAboutIntroParagraphs,
   getArtCollections,
   getProjects,
-  getTechGroups,
-  getWorkCountLabel,
-  getWorkExperiences
+  getTechGroups
 } from '~/data/portfolio'
 import ProjectSection from '~/components/home/ProjectSection.vue'
 
@@ -91,7 +89,6 @@ const aboutTextClass = computed(() => isEnglish.value
 
 const previewEntryLabel = computed(() => locale.value === 'en' ? 'Preview' : '预览入口')
 const unavailablePreviewLabel = computed(() => locale.value === 'en' ? 'Preview unavailable' : '暂不可预览')
-const workCountLabel = (count: number) => getWorkCountLabel(isEnglish.value, count)
 
 const techSection = ref<HTMLElement | null>(null)
 const techSectionTop = ref(0)
@@ -186,16 +183,11 @@ function getCombinedCharStyle(index: number): Record<string, string | number> {
   }
 }
 
-const workTrack = ref<HTMLElement | null>(null)
-const workTrackTop = ref(0)
-const hasWorkTrackMetrics = ref(false)
-
 const aboutIntroParagraphs = computed(() => getAboutIntroParagraphs(isEnglish.value))
 
 watch(aboutIntroParagraphs, () => initCharData(), { immediate: true })
 
 const techGroups = computed(() => getTechGroups(isEnglish.value))
-const workExperiences = computed(() => getWorkExperiences(isEnglish.value))
 const projects = computed(() => getProjects(isEnglish.value))
 const artCollections = computed(() => getArtCollections(isEnglish.value))
 const {
@@ -207,14 +199,13 @@ const {
   closeImage: closeGalleryImage
 } = useArtGallery(artCollections)
 
-const artCarouselItems = computed(() => artCollections.value.map(collection => ({
-  src: collection.cover,
-  alt: collection.title,
-  title: collection.title,
-  subtitle: collection.hint || workCountLabel(collection.images.length)
+const artAccordionItems = computed(() => artCollections.value.map(collection => ({
+  image: collection.cover,
+  label: collection.title,
+  alt: collection.title
 })))
 
-function handleArtCarouselItemClick(_item: unknown, index: number) {
+function handleArtAccordionSelect(index: number) {
   const collection = artCollections.value[index]
   if (collection) openWorkCollection(collection.slug)
 }
@@ -316,58 +307,6 @@ function getTechItemStyle(index: number) {
   }
 }
 
-const workCollapsedGap = 156
-const workExpandedGap = 560
-
-const workStageHeight = computed(() => {
-  return Math.max(viewportHeight.value - 72, 760)
-})
-
-const workScrollLength = computed(() => {
-  return viewportHeight.value * Math.max(workExperiences.value.length - 1, 1) * 1.05
-})
-
-const workTrackStyle = computed(() => {
-  return {
-    height: `${workStageHeight.value + workScrollLength.value}px`
-  }
-})
-
-const workScrollProgress = computed(() => {
-  if (!hasWorkTrackMetrics.value) {
-    return 0
-  }
-
-  const start = import.meta.client && workTrack.value
-    ? workTrack.value.getBoundingClientRect().top + window.scrollY - 72
-    : workTrackTop.value - 72
-  const end = start + workScrollLength.value
-  const raw = Number.isFinite(scrollY.value) ? scrollY.value : 0
-
-  return Math.min(Math.max((raw - start) / (end - start), 0), 1)
-})
-
-function getWorkCardStyle(index: number) {
-  const totalCards = workExperiences.value.length
-  // Each card's motion window starts before the previous card has fully
-  // settled. Without this overlap there's a dead zone of scrolling where
-  // the previous card is locked in but the next one is still off-screen.
-  const overlap = 0.55
-  const lastSettlePhase = Math.max(totalCards - 2, 0) * overlap + 1
-  const phase = workScrollProgress.value * lastSettlePhase
-  const itemProgress = index === 0
-    ? 1
-    : Math.min(Math.max(phase - (index - 1) * overlap, 0), 1)
-  const startTop = index * workExpandedGap
-  const endTop = index * workCollapsedGap
-  const top = startTop + (endTop - startTop) * itemProgress
-
-  return {
-    zIndex: 20 + index,
-    transform: `translate3d(0, ${top}px, 0)`
-  }
-}
-
 function updateScrollSectionMetrics() {
   if (aboutIntro.value) {
     aboutIntroTop.value = aboutIntro.value.getBoundingClientRect().top + window.scrollY
@@ -378,11 +317,6 @@ function updateScrollSectionMetrics() {
     techSectionTop.value = techSection.value.getBoundingClientRect().top + window.scrollY
     techSectionHeight.value = techSection.value.offsetHeight
     hasTechSectionMetrics.value = true
-  }
-
-  if (workTrack.value) {
-    workTrackTop.value = workTrack.value.getBoundingClientRect().top + window.scrollY
-    hasWorkTrackMetrics.value = true
   }
 }
 
@@ -533,68 +467,6 @@ onBeforeUnmount(() => {
             </div>
           </section>
 
-          <section
-            id="work-experience"
-            class="relative mx-auto mt-24 max-w-7xl pb-24 pt-12 sm:mt-32 lg:pt-20"
-          >
-            <div class="mb-16 pt-10">
-              <h2 :class="sectionTitleClass">
-                {{ locale === 'en' ? 'Career' : '工作履历' }}
-              </h2>
-            </div>
-
-            <div
-              ref="workTrack"
-              class="relative"
-              :style="workTrackStyle"
-            >
-              <div class="sticky top-0 h-screen min-h-[760px] overflow-hidden border-y border-neutral-200 bg-white">
-                <article
-                  v-for="(experience, index) in workExperiences"
-                  :key="`${experience.period}-${experience.company}`"
-                  class="absolute inset-x-0 top-0 min-h-[560px] border-t border-neutral-200 bg-white will-change-transform"
-                  :style="getWorkCardStyle(index)"
-                >
-                  <div class="min-h-[156px] py-6">
-                    <p class="font-mono text-lg tracking-wide text-neutral-500">
-                      {{ String(index + 1).padStart(2, '0') }} / {{ experience.period }}
-                    </p>
-                    <h3 class="mt-4 inline-block whitespace-nowrap text-5xl leading-none font-black tracking-tight text-neutral-950 sm:text-6xl lg:text-[4.1rem] xl:text-[4.35rem]">
-                      {{ experience.role }}
-                    </h3>
-                  </div>
-
-                  <div class="grid gap-10 pb-14 lg:grid-cols-[420px_1fr] xl:grid-cols-[480px_1fr]">
-                    <div class="hidden lg:block" />
-
-                    <div>
-                      <p class="text-3xl font-bold tracking-tight text-neutral-950 lg:text-4xl">
-                        {{ experience.company }}
-                      </p>
-                      <p
-                        v-if="experience.companyNote"
-                        class="mt-2 text-lg leading-7 text-neutral-500"
-                      >
-                        {{ experience.companyNote }}
-                      </p>
-
-                      <ul class="mt-9 space-y-5 text-base leading-7 font-semibold text-neutral-500 lg:text-lg lg:leading-8">
-                        <li
-                          v-for="task in experience.tasks"
-                          :key="task"
-                          class="flex gap-4"
-                        >
-                          <span class="mt-3 h-px w-8 shrink-0 bg-neutral-300" />
-                          <span>{{ task }}</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </section>
-
           <ProjectSection
             :projects="projects"
             :locale="locale"
@@ -625,16 +497,23 @@ onBeforeUnmount(() => {
               </h2>
             </div>
 
-            <div class="mx-auto mt-8 h-[540px] max-w-6xl sm:mt-10 sm:h-[620px] lg:h-[700px]">
-              <ClientOnly>
-                <ArtCircularCarousel
-                  :items="artCarouselItems"
-                  :card-width="360"
-                  :gap="24"
-                  :captions="true"
-                  :on-item-click="handleArtCarouselItemClick"
-                />
-              </ClientOnly>
+            <div class="mx-auto mt-8 max-w-7xl sm:mt-10">
+              <ArtAccordionGallery
+                :items="artAccordionItems"
+                :default-index="2"
+                :height="600"
+                :gap="10"
+                :radius="16"
+                :expand-ratio="0.52"
+                accent-color="#10b981"
+                overlay-color="#060010"
+                text-color="#ffffff"
+                trigger="hover"
+                :show-labels="true"
+                :grayscale="true"
+                :aria-label="locale === 'en' ? 'Art collections accordion gallery' : '艺术作品集折叠画廊'"
+                @select="handleArtAccordionSelect"
+              />
             </div>
           </section>
         </div>
