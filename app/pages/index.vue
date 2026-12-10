@@ -500,7 +500,7 @@ onBeforeUnmount(() => {
             <div class="mx-auto mt-8 max-w-7xl sm:mt-10">
               <ArtAccordionGallery
                 :items="artAccordionItems"
-                :default-index="2"
+                :default-index="0"
                 :height="600"
                 :gap="10"
                 :radius="16"
